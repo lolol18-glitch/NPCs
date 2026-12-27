@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERTIFIED NPCs</title>
+<meta name="claude:search" content="A dark, gold-accented one-page website for the CERTIFIED NPCs server. Visitors read about the community and its rules, and type a name to get their own NPC certificate card that tilts and shines.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a0d;--panel:#141218;--ink:#f3efe6;--mute:#a49e94;--gold:#d8b672;--line:#d8b67233;--disp:"Bodoni Moda",Didot,serif;--body:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 var(--body);overflow-x:hidden}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px);margin-bottom:36px}
+section{padding:96px 0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* One wordmark for every CERTIFIED NPCs */
+.mark{display:inline-block;font-family:Cinzel,"Bodoni Moda",serif!important;font-style:normal;font-weight:700;letter-spacing:.06em;white-space:nowrap;color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(105deg,#9c7634 0%,#e9cc86 22%,#fffaf0 34%,#d8b672 46%,#8f6a2b 60%,#f3dc9f 80%,#9c7634 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 7s ease-in-out infinite alternate;filter:drop-shadow(0 2px 10px #d8b67255)}
+@keyframes shine{to{background-position:100% 0}}
+</style>
+</head>
+<body class="locked">
+<style>
+.locked{overflow:hidden}
+.locked .hero .rise{animation-play-state:paused}
+#gate{position:fixed;inset:0;z-index:10;width:100%;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;color:var(--ink);background:radial-gradient(circle at 50% 45%,#241d2e,#0b0a0d 65%);transition:opacity .9s,transform .9s cubic-bezier(.7,0,.2,1),visibility .9s}
+#gate.open{opacity:0;transform:scale(1.25);visibility:hidden;pointer-events:none}
+#gate b{font:400 clamp(36px,8vw,84px)/1.15 var(--disp);background:linear-gradient(100deg,#a8854a 20%,#fff6da 45%,#a8854a 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 4s linear infinite;text-wrap:balance}
+#gate span{font:300 16px var(--body);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+#gate b{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .4em;-webkit-text-fill-color:currentColor;background:none;animation:none;font-size:clamp(38px,8vw,88px)}
+#gate b i{animation:arrive 1.6s cubic-bezier(.16,1,.3,1) both,shine 7s ease-in-out infinite alternate}
+#gate b i+i{animation-delay:.25s,0s}
+@keyframes arrive{from{opacity:0;transform:translateY(26px) scale(.96);filter:blur(14px)}}
+#gate b::after{content:"";flex-basis:100%;height:1px;margin-top:22px;background:linear-gradient(90deg,transparent,#e9cc86,transparent);animation:draw 1.8s .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes draw{from{transform:scaleX(0)}}
+header h1{font-size:clamp(40px,6.6vw,80px);line-height:1.2}
+nav b.mark{font-size:17px}
+.end .mark{font-size:22px}
+</style>
+<button type="button" id="gate"><b><i class="mark">CERTIFIED</i> <i class="mark">NPCs</i></b><span>Click anywhere to enter the NPCs</span></button>
+<script>
+document.getElementById("gate").onclick = function(){
+  this.classList.add("open");
+  document.body.classList.remove("locked");
+};
+</script>
+<style>
+.glow{position:fixed;width:600px;height:600px;border-radius:50%;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,#d8b67217,transparent 65%);pointer-events:none}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:24px;padding-bottom:24px;font-size:14px}
+nav b{font-family:var(--disp);font-weight:600;font-size:18px}
+nav div{display:flex;flex-wrap:wrap;gap:10px 24px}
+nav a{text-decoration:none;color:var(--mute);transition:color .3s}
+nav a:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:48px;padding-top:72px;padding-bottom:110px}
+h1{font-size:clamp(50px,9vw,108px)}
+h1 i{display:block;color:var(--gold);background:linear-gradient(100deg,#a8854a 20%,#fff1cc 45%,#a8854a 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 6s linear infinite;padding-right:.1em}
+@keyframes sheen{to{background-position:-250% 0}}
+.hero p{color:var(--mute);max-width:44ch;margin:24px 0 36px;font-size:18px}
+.btn{display:inline-block;font:600 15px var(--body);padding:15px 32px;border-radius:99px;border:1px solid var(--gold);background:var(--gold);color:#161008;text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px #d8b67240}
+.ghost{background:none;color:var(--gold);margin-left:10px}
+.seal{width:min(100%,320px);justify-self:center;text-align:center}
+.seal p{margin:26px 0 0;font-size:14px}
+#stage{width:min(300px,75vw);aspect-ratio:1;margin:auto;perspective:900px;cursor:grab;touch-action:none;user-select:none;border-radius:50%;filter:drop-shadow(0 24px 30px #000c) drop-shadow(0 0 30px #d8b67240)}
+#stage:active{cursor:grabbing}
+#coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-24deg)}
+#coin>*{position:absolute;inset:0;border-radius:50%}
+#coin i{background:#8a6426;box-shadow:inset 0 0 0 4px #e8c77c}
+.face{backface-visibility:hidden}
+.face svg{display:block;width:100%;height:100%}
+#front{transform:translateZ(13px)}
+#back{transform:rotateY(180deg) translateZ(13px)}
+.rise{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.ghost{margin:12px 0 0}}
+</style>
+<div class="glow" id="glow"></div>
+<nav class="wrap"><b class="mark">CERTIFIED NPCs</b><div><a href="#about">About</a><a href="#gaming">Gaming</a><a href="#village">Village</a><a href="#certificate">Get certified</a><a href="#fun">Side quests</a><a href="#wall">Comments</a><a href="#join">Join</a></div></nav>
+<header class="wrap hero">
+<div class="rise">
+<h1><span class="mark">CERTIFIED</span><br><span class="mark">NPCs</span></h1>
+<p>Where the side characters become the main characters. Random conversations, gaming, memes, friendships and late-night talks. <br><span id="heroCount"></span></p>
+<a class="btn" href="#join">Join the server</a> <a class="btn ghost" href="#certificate">Get certified</a>
+</div>
+<div class="seal rise">
+<div id="stage" tabindex="0" role="img" aria-label="3D Certified NPCs medallion. Drag or use arrow keys to turn it.">
+<div id="coin"><div class="face" id="front"><svg viewBox="0 0 300 300"><defs>
+<linearGradient id="auf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".28" stop-color="#c99a45"/><stop offset=".5" stop-color="#ffe9ad"/><stop offset=".72" stop-color="#8a6426"/><stop offset="1" stop-color="#e8c77c"/></linearGradient>
+<radialGradient id="obf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3a2f4a"/><stop offset="1" stop-color="#0d0b11"/></radialGradient></defs>
+<circle cx="150" cy="150" r="149" fill="url(#auf)"/><circle cx="150" cy="150" r="138" fill="url(#obf)"/>
+<circle cx="150" cy="150" r="102" fill="none" stroke="url(#auf)" stroke-width="6"/><circle cx="150" cy="150" r="93" fill="none" stroke="#d8b672" stroke-dasharray="1 6" stroke-width="3" opacity=".7"/>
+<path id="ring" d="M150 30a120 120 0 1 1 0 240a120 120 0 1 1 0-240" fill="none"/>
+<text fill="url(#auf)" font-size="17" font-weight="700" style="font-family:Cinzel,serif"><textPath href="#ring" textLength="746">★ CERTIFIED NPCs ★ CERTIFIED NPCs </textPath></text>
+<path d="M112 108l9-26 15 16 14-24 14 24 15-16 9 26z" fill="url(#auf)"/>
+<text x="150" y="182" text-anchor="middle" font-size="70" font-weight="600" fill="url(#auf)" style="font-family:var(--disp)">NPC</text>
+<text x="150" y="212" text-anchor="middle" font-size="13" fill="url(#auf)" style="font-family:Cinzel,serif">CERTIFIED</text></svg></div><div class="face" id="back"><svg viewBox="0 0 300 300"><defs>
+<linearGradient id="aub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".28" stop-color="#c99a45"/><stop offset=".5" stop-color="#ffe9ad"/><stop offset=".72" stop-color="#8a6426"/><stop offset="1" stop-color="#e8c77c"/></linearGradient>
+<radialGradient id="obb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3a2f4a"/><stop offset="1" stop-color="#0d0b11"/></radialGradient></defs>
+<circle cx="150" cy="150" r="149" fill="url(#aub)"/><circle cx="150" cy="150" r="138" fill="url(#obb)"/>
+<circle cx="150" cy="150" r="102" fill="none" stroke="url(#aub)" stroke-width="6"/><circle cx="150" cy="150" r="93" fill="none" stroke="#d8b672" stroke-dasharray="1 6" stroke-width="3" opacity=".7"/>
+<path d="M150 78l19 49 52 3-40 33 13 51-44-28-44 28 13-51-40-33 52-3z" fill="url(#aub)"/></svg></div></div></div></div>
+</header>
+<style>
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;transform:rotate(-2deg) scale(1.03);background:linear-gradient(90deg,#17121f,#221a12,#17121f);white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 28s linear infinite;font:700 clamp(28px,5vw,58px)/1.2 Cinzel,serif;letter-spacing:.08em}
+.marquee span{padding-right:.6em;color:var(--gold)}
+.marquee span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--gold)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.talk{display:block;width:min(760px,calc(100% - 48px));margin:80px auto;text-align:left;cursor:pointer;color:var(--ink);background:linear-gradient(160deg,#1c1726,#0e0c12);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:7px;border-radius:6px;padding:30px 32px 22px;box-shadow:0 30px 70px #000a,inset 0 0 50px #d8b67214;font:400 clamp(20px,3vw,27px)/1.5 var(--disp)}
+.talk b{display:block;font:700 14px Cinzel,serif;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+.talk p{min-height:3em}
+.talk small{display:block;text-align:right;font:400 13px var(--body);color:var(--mute);animation:breathe 2s infinite}
+</style>
+<div class="marquee" aria-hidden="true"><div></div></div>
+<button type="button" class="talk" id="talk"><b>! &nbsp;Village NPC</b><p id="line" aria-live="polite">Welcome, traveller.</p><small>Click to continue ▸</small></button>
+
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.cols div{border-top:1px solid var(--gold);padding-top:22px;transition:transform .4s}
+.cols div:hover{transform:translateY(-6px)}
+.cols h3{font-size:26px;margin-bottom:10px}
+.cols p{color:var(--mute)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap"><h2>Inside the server</h2><div class="cols">
+<div><h3>The lounge</h3><p>Late-night chats, hot takes and the occasional meaningful silence.</p></div>
+<div><h3>Game nights</h3><p>Squad up, lose together, blame the lag.</p></div>
+<div><h3>Hall of fame</h3><p>The finest quotes and clips, preserved for history.</p></div>
+</div></div></section>
+
+<style>.note{color:var(--mute);font-size:14px}</style>
+<style>
+.lead{color:var(--mute);margin-bottom:44px}
+.tile{background:linear-gradient(160deg,#1b1722ee,#0e0c11ee);border:1px solid var(--line);border-radius:20px;padding:32px;transition:box-shadow .4s,border-color .4s}
+.tile:hover{border-color:var(--gold);box-shadow:0 26px 60px #000b,0 0 34px #d8b67233}
+.tile h2{font-size:30px;margin-bottom:14px}
+.mc{border-color:#6fdc8c66;margin-bottom:28px}
+.eds{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px}
+.eds>div{border-top:1px solid #6fdc8c88;padding-top:18px;display:flex;flex-direction:column;align-items:flex-start}
+.eds h3{font-size:24px;margin-bottom:12px}
+.mc dl{margin-bottom:22px;flex:1}
+.mc dt{color:var(--mute);font-size:13px}
+.mc dd{font:400 24px var(--disp);overflow-wrap:anywhere}
+.play{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:36px;text-align:center}
+#block{width:150px;height:150px;margin:8px auto 18px;display:block;cursor:pointer;border:0;border-radius:10px;box-shadow:inset -12px -12px 0 #0006,inset 12px 12px 0 #fff3,0 20px 30px #000a;background:conic-gradient(from 90deg at 50% 50%,#4b4453 25%,#5d5567 0 50%,#4b4453 0 75%,#5d5567 0) 0 0/50px 50px;position:relative;transition:transform .08s}
+#block::after{content:"";position:absolute;inset:0;background:linear-gradient(#f3dc9f,#c99a45) 30px 30px/25px 25px,linear-gradient(#f3dc9f,#c99a45) 85px 55px/25px 25px,linear-gradient(#f3dc9f,#c99a45) 55px 100px/25px 25px;background-repeat:no-repeat}
+#block:active{transform:scale(.9) rotate(-3deg)}
+#pick{font:400 30px/1.3 var(--disp);color:var(--gold);min-height:150px;display:grid;place-items:center}
+@media(max-width:760px){.eds,.play{grid-template-columns:1fr}}
+</style>
+<section id="gaming"><div class="wrap">
+<h2>Gaming</h2>
+<p class="lead">Where the NPCs finally get a questline.</p>
+<div class="tile mc">
+<h2>Our Minecraft server</h2>
+<p id="mcState" role="status">Java and Bedrock players are both welcome.</p>
+<div class="eds">
+<div><h3>Java (PC)</h3><dl><dt>Server address</dt><dd>srv2289110.hstgr.cloud</dd><dt>Port</dt><dd>25566</dd><dt>Version</dt><dd>26.3</dd></dl>
+<button type="button" class="btn" data-copy="srv2289110.hstgr.cloud">Copy Java address</button></div>
+<div><h3>Bedrock (mobile)</h3><dl><dt>Server address</dt><dd>srv2289110.hstgr.cloud</dd><dt>Port</dt><dd>19132</dd><dt>Version</dt><dd>26.3</dd></dl>
+<button type="button" class="btn" data-copy="srv2289110.hstgr.cloud">Copy Bedrock address</button></div>
+</div>
+</div>
+<div class="play">
+<div class="tile"><h2>Ore rush</h2><button type="button" id="block" aria-label="Mine the block"></button><p>Gold mined: <strong id="ore">0</strong></p><p class="lead" style="margin:0">Your best: <span id="best">0</span></p></div>
+<div class="tile"><h2>What do we play tonight?</h2><p id="pick">Spin to decide</p><button type="button" class="btn" id="spin">Spin</button></div>
+</div>
+<a class="btn" href="https://discord.gg/npcs" target="_blank" rel="noopener">Join the squad on Discord</a>
+</div></section>
+<script>
+(() => {
+  const id = x => document.getElementById(x);
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); id("mcState").textContent = "Copied: " + b.dataset.copy; }
+    catch { id("mcState").textContent = "Copy didn't work. Select the address and copy it."; }
+  });
+
+  let ore = 0, best = 0;
+  try { best = +localStorage.getItem("oreBest") || 0; } catch {}
+  id("best").textContent = best;
+  id("block").onclick = () => {
+    ore += Math.random() < .08 ? 5 : 1; id("ore").textContent = ore;
+    if (ore > best) { best = ore; id("best").textContent = best; try { localStorage.setItem("oreBest", best); } catch {} }
+  };
+
+  // Change this list to the games your server plays
+  const GAMES = ["Minecraft", "Valorant", "Among Us", "Roblox", "Skribbl", "GTA V"];
+  let t;
+  id("spin").onclick = () => {
+    clearInterval(t); let n = 0;
+    t = setInterval(() => { id("pick").textContent = GAMES[Math.random() * GAMES.length | 0]; if (++n > 18) clearInterval(t); }, 80);
+  };
+
+})();
+</script>
+<style>
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vg .tile{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.vg h3{font-size:28px}
+.vg .wide{grid-column:1/-1}
+#dragon{border:0;background:none;cursor:crosshair;width:min(420px,100%);filter:drop-shadow(0 18px 24px #000c)}
+#dragon .body{transform-origin:200px 340px;animation:breathe2 3.2s ease-in-out infinite}
+#dragon .wing{transform-origin:168px 190px;animation:flap 3.2s ease-in-out infinite}
+#dragon .eye{filter:drop-shadow(0 0 5px #ffb020)}
+#dragon.hit svg{filter:brightness(1.8) saturate(1.4)}
+#dragon.down svg{filter:grayscale(1) brightness(.55)}
+#dragon.down .eye{opacity:0}
+@keyframes breathe2{50%{transform:scale(1.025,1.035)}}
+@keyframes flap{50%{transform:rotate(5deg)}}
+#dragon svg{display:block;width:100%}
+#dragon.hit{animation:hit .25s}
+@keyframes hit{30%{transform:translateX(-8px) scale(.95)}70%{transform:translateX(6px)}}
+.hp{width:100%;height:14px;border-radius:99px;border:1px solid var(--gold);overflow:hidden}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff5a6e,#ffd36e);transform-origin:left;transition:transform .25s}
+#chest{font:400 30px/1.3 var(--disp);color:var(--gold);min-height:120px;display:grid;place-items:center}
+#hero{width:min(240px,100%);aspect-ratio:3/4;border:1px solid var(--gold);border-radius:20px;background:radial-gradient(circle at 50% 40%,#3a2b52,#0d0b11 75%);box-shadow:0 24px 50px #000a,inset 0 0 40px #d8b6721f}
+#hero svg{display:block;width:100%;height:100%}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.picks button{font:400 14px var(--body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.picks button:hover{border-color:var(--gold)}
+@media(max-width:760px){.vg{grid-template-columns:1fr}}
+</style>
+<section id="village"><div class="wrap"><h2>The village</h2><div class="vg">
+<div class="tile"><h3>Boss: the AFK Dragon</h3><button type="button" id="dragon" aria-label="Attack the dragon"></button><div class="hp"><i id="hp"></i></div><p id="bossMsg" role="status">Tap the dragon to attack. 100 HP left.</p></div>
+<div class="tile"><h3>Daily loot chest</h3><p id="chest" aria-live="polite">A locked chest hums quietly.</p><p class="note">One chest a day. Your title appears on your NPC ID card.</p><button type="button" class="btn" id="open">Open chest</button></div>
+<div class="tile wide"><h3>Build your NPC</h3><div id="hero" role="img" aria-label="Your NPC character"></div>
+<div class="picks"><button type="button" data-k="hat">Change hat</button><button type="button" data-k="shirt">Change colour</button><button type="button" data-k="tool">Change item</button></div>
+<p id="heroMsg" role="status">A fresh villager, ready for work.</p><button type="button" class="btn" id="heroSave">Download character</button></div>
+</div></div></section>
+<script>
+(() => {
+  const id = x => document.getElementById(x);
+  const cheer = t => dispatchEvent(new CustomEvent("achieve", { detail: t }));
+  const day = Math.floor((Date.now() + 19800000) / 86400000); // India time
+  const setTitle = t => { window.npcTitle = t; id("who").dispatchEvent(new Event("input")); };
+
+  // Shaded vector dragon, drawn as one half and mirrored
+  function dragonArt(){
+    const scale = (x, y, r) => `<path d="M${x - r} ${y}q${r} ${r * 1.5} ${r * 2} 0" fill="none" stroke="#e9d5ff" stroke-opacity=".16" stroke-width="1.6"/>`;
+    let scales = "";
+    for (let y = 196; y < 300; y += 13) for (let x = 130; x < 196; x += 14) scales += scale(x + (y % 2 ? 7 : 0), y, 6);
+    let plates = "";
+    for (let i = 0; i < 6; i++) { const y = 194 + i * 20, w = 30 - i * 2.4; plates += `<path d="M${200 - w} ${y}Q200 ${y - 7} ${200 + w} ${y}L${200 + w - 4} ${y + 15}Q200 ${y + 24} ${200 - w + 4} ${y + 15}Z" fill="url(#dGold)" stroke="#5a3d14" stroke-width="1.2"/>`; }
+    const half = `
+      <g class="wing">
+        <path d="M168 190C132 120 92 62 14 34c22 34 26 62 20 90 24-12 42-6 50 18 20-14 40-8 46 18 14-10 30-4 38 30z" fill="url(#dWing)" stroke="#2a1248" stroke-width="2"/>
+        <path d="M168 192C136 118 90 60 14 34M140 140C100 118 68 112 34 124M148 160C124 140 100 136 84 142M158 180C148 166 138 160 130 160" fill="none" stroke="url(#dSkin)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M14 34l-8-18 20 10z" fill="url(#dGold)"/>
+      </g>
+      <path d="M160 215C112 226 98 276 112 318c6 16 30 22 50 14l-6-34c18-18 26-48 22-78z" fill="url(#dSkin)"/>
+      <path d="M106 322q-8 6-10 22l18-14 4 18 10-17 12 17 4-20 16 8-10-20c-16-8-34-6-44 6z" fill="url(#dSkin)"/>
+      <path d="M96 344l10-12 2 10zM118 348l4-16 7 12zM144 346l1-14 8 8z" fill="#fff3d6"/>
+      ${scales}
+      <path d="M174 92C150 62 126 52 96 14c4 48 24 82 64 104z" fill="url(#dGold)" stroke="#5a3d14" stroke-width="1.5"/>
+      <path d="M118 40l16 10M128 58l18 9M141 76l17 8" stroke="#5a3d14" stroke-width="2"/>
+      <path d="M160 124l-44-8 30 22-30 10 42 8z" fill="url(#dSkin)"/>`;
+    const eye = `<path d="M158 118q18-6 30 12q-22 6-30-12z" fill="#1a0b00"/>
+      <g class="eye"><path d="M162 120q14-3 22 9q-16 3-22-9z" fill="url(#dEye)"/><path d="M174 121q3 4 0 9q-3-5 0-9z" fill="#2b0f00"/></g>
+      <path d="M150 108q24-6 44 18l-6 2q-16-16-38-20z" fill="#2a1248"/>`;
+    const both = h => h + `<g transform="matrix(-1 0 0 1 400 0)">${h}</g>`;
+    return `<svg viewBox="0 0 400 360"><defs>
+      <linearGradient id="dSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6ee0"/><stop offset=".5" stop-color="#5b34a0"/><stop offset="1" stop-color="#2b1554"/></linearGradient>
+      <linearGradient id="dWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0508f"/><stop offset=".55" stop-color="#6a2a80"/><stop offset="1" stop-color="#261044"/></linearGradient>
+      <linearGradient id="dGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".5" stop-color="#d0a04a"/><stop offset="1" stop-color="#7a5520"/></linearGradient>
+      <radialGradient id="dEye"><stop offset="0" stop-color="#fff7b0"/><stop offset=".6" stop-color="#ffb020"/><stop offset="1" stop-color="#e04a00"/></radialGradient>
+      <radialGradient id="dAura"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="200" cy="200" rx="190" ry="160" fill="url(#dAura)"/><ellipse cx="200" cy="345" rx="120" ry="12" fill="#000" opacity=".5"/>
+      <g class="body">${both(half)}
+        <path d="M200 160c-34 0-52 40-50 92s22 84 50 84s48-32 50-84s-16-92-50-92z" fill="url(#dSkin)"/>${plates}
+        <path d="M200 70c-30 0-48 20-52 50l-8 20 22 22 14 36q24 18 48 0l14-36 22-22-8-20c-4-30-22-50-52-50z" fill="url(#dSkin)" stroke="#2a1248" stroke-width="2"/>
+        <path d="M200 72l-9 30 9 36 9-36z" fill="url(#dGold)"/><path d="M200 46l-9 30h18z" fill="url(#dGold)"/>
+        <path d="M170 164q30-20 60 0l-10 30q-20 14-40 0z" fill="#4a2887"/>
+        <ellipse cx="186" cy="168" rx="4" ry="7" transform="rotate(30 186 168)" fill="#14072b"/><ellipse cx="214" cy="168" rx="4" ry="7" transform="rotate(-30 214 168)" fill="#14072b"/>
+        <path d="M172 190q28 16 56 0l-6 4-5 12-5-9q-12 4-24 0l-5 9-5-12z" fill="#fff3d6"/>
+        ${both(eye)}
+      </g></svg>`;
+  }
+  id("dragon").innerHTML = dragonArt();
+
+  let hp = 100;
+  id("dragon").onclick = () => {
+    if (!hp) { hp = 100; id("bossMsg").textContent = "The dragon dozed off again. 100 HP."; }
+    else {
+      const crit = Math.random() < .12, dmg = crit ? 15 : 3 + (Math.random() * 5 | 0);
+      hp = Math.max(0, hp - dmg);
+      id("bossMsg").textContent = hp ? (crit ? "Critical hit! " : "") + dmg + " damage. " + hp + " HP left." : "You beat the AFK Dragon! Tap to fight again.";
+      if (!hp) { setTitle("Dragon Slayer"); cheer("Dragon slayer"); }
+      id("dragon").classList.remove("hit"); void id("dragon").offsetWidth; id("dragon").classList.add("hit");
+    }
+    id("hp").style.transform = `scaleX(${hp / 100})`;
+    id("dragon").classList.toggle("down", !hp);
+  };
+
+  const LOOT = ["Legendary Lurker", "Keeper of Snacks", "Lord of Lag", "Midnight Yapper", "Meme Merchant", "Professional Spectator", "Respawn Expert", "Voice Chat Ghost"];
+  function opened(title){
+    id("chest").textContent = "You got: " + title; id("open").textContent = "Come back tomorrow"; id("open").disabled = true; setTitle(title);
+  }
+  try { const s = JSON.parse(localStorage.getItem("chest")); if (s && s.day === day) opened(s.title); } catch {}
+  id("open").onclick = () => {
+    const title = LOOT[Math.random() * LOOT.length | 0];
+    opened(title); cheer("Treasure hunter");
+    try { localStorage.setItem("chest", JSON.stringify({ day, title })); } catch {}
+  };
+
+  // Shaded vector hero
+  const SHIRTS = [["#9a6ee0", "#3c2070"], ["#3fc487", "#12573a"], ["#e0647a", "#751c31"], ["#5aa2e6", "#1b4679"], ["#f0c25a", "#8a5a12"]];
+  const pick = { hat: 1, shirt: 0, tool: 1 };
+  const HATS = ["", `<path d="M112 92l-6-44 24 22 20-36 20 36 24-22-6 44q-38-12-76 0z" fill="url(#hGold)" stroke="#6b4a14" stroke-width="2"/><circle cx="150" cy="70" r="6" fill="#e0475f"/><circle cx="123" cy="78" r="4" fill="#5aa2e6"/><circle cx="177" cy="78" r="4" fill="#5aa2e6"/>`,
+    `<path d="M92 96q58-22 116 0q-58 18-116 0z" fill="#24124a" stroke="url(#hGold)" stroke-width="2"/><path d="M112 90Q140 40 190 6q-12 30 0 84q-38-12-78 0z" fill="url(#hCloth)"/><path d="M112 90q40-12 78 0l1 -10q-40-12-76 0z" fill="url(#hGold)"/><path d="M150 40l4 9 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#fff3c8"/>`,
+    `<path d="M104 124C100 66 122 46 150 46s50 20 46 78l-14-4V98q-32-10-64 0v22z" fill="url(#hSteel)" stroke="#3b4251" stroke-width="2"/><path d="M146 46h8v54h-8z" fill="url(#hGold)"/><path d="M150 46q4-30 40-34q-22 14-24 36z" fill="#e0475f"/>`];
+  const TOOLS = ["", `<path d="M236 96l9-22 9 22v148h-18z" fill="url(#hSteel)" stroke="#3b4251" stroke-width="1.5"/><path d="M245 84v160" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M218 244q27-12 54 0l-4 12q-23-8-46 0z" fill="url(#hGold)"/><path d="M239 256h12v30h-12z" fill="#4a2e18"/><circle cx="245" cy="292" r="8" fill="url(#hGold)"/>`,
+    `<path d="M240 130h11v220h-11z" fill="url(#hWood)"/><path d="M190 158q55-70 112 0q-28-22-56-20q-28-2-56 20z" fill="url(#hGem)" stroke="#155a70" stroke-width="2"/><path d="M236 132h19v18h-19z" fill="url(#hGold)"/>`,
+    `<path d="M240 108h11v244h-11z" fill="url(#hWood)"/><circle cx="245" cy="84" r="34" fill="url(#hGlow)"/><path d="M245 56l18 28-18 30-18-30z" fill="url(#hGem)" stroke="#fff" stroke-opacity=".6"/><path d="M225 100q20 26 40 0" fill="none" stroke="url(#hGold)" stroke-width="6"/>`];
+  function heroArt(){
+    const [c1, c2] = SHIRTS[pick.shirt];
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="600" height="800"><defs>
+      <linearGradient id="hCloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+      <linearGradient id="hGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".5" stop-color="#d0a04a"/><stop offset="1" stop-color="#7a5520"/></linearGradient>
+      <linearGradient id="hSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#9aa4b6"/><stop offset="1" stop-color="#5a6274"/></linearGradient>
+      <linearGradient id="hSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9b8"/><stop offset="1" stop-color="#c98a63"/></linearGradient>
+      <linearGradient id="hWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6a3c"/><stop offset="1" stop-color="#3f2713"/></linearGradient>
+      <linearGradient id="hGem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8fbff"/><stop offset="1" stop-color="#2a93b8"/></linearGradient>
+      <radialGradient id="hGlow"><stop offset="0" stop-color="#8fe8ff" stop-opacity=".8"/><stop offset="1" stop-color="#8fe8ff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="150" cy="372" rx="100" ry="14" fill="#000" opacity=".45"/><ellipse cx="150" cy="372" rx="78" ry="9" fill="none" stroke="url(#hGold)" stroke-width="2"/>
+      <path d="M106 168Q60 260 66 354q44-18 84-8q40-10 84 8q6-94-40-186z" fill="url(#hCloth)" opacity=".75"/><path d="M106 168Q60 260 66 354q44-18 84-8q40-10 84 8" fill="none" stroke="url(#hGold)" stroke-width="3"/>
+      <path d="M118 270h28l-3 72h-24zM154 270h28l-1 72h-24z" fill="#2b2436"/>
+      <path d="M116 326h29v38q-22 10-42 2q0-12 13-16zM155 326h29v24q13 4 13 16q-20 8-42-2z" fill="url(#hWood)"/><path d="M116 328h29v8h-29zM155 328h29v8h-29z" fill="url(#hGold)"/>
+      <path d="M112 172q38-18 76 0l8 58 4 58q-50 20-100 0l4-58z" fill="url(#hCloth)"/>
+      <path d="M150 166v128" stroke="url(#hGold)" stroke-width="5"/><path d="M122 172l28 30 28-30" fill="none" stroke="url(#hGold)" stroke-width="5"/>
+      <path d="M106 246h88v17h-88z" fill="url(#hWood)"/><path d="M137 242h26v25h-26z" fill="url(#hGold)"/><circle cx="150" cy="254" r="5" fill="#e0475f"/>
+      <path d="M112 174q-30 8-34 70l-2 26h22l6-30 16-40zM188 174q30 8 36 66l20 12-10 20-30-14-20-48z" fill="url(#hCloth)"/>
+      <path d="M92 178q18-20 40-8l-10 28-32 6zM208 178q-18-20-40-8l10 28 32 6z" fill="url(#hSteel)" stroke="url(#hGold)" stroke-width="3"/>
+      <circle cx="85" cy="276" r="13" fill="url(#hSkin)"/>
+      <path d="M137 150h26v24q-13 10-26 0z" fill="#c98a63"/>
+      <path d="M112 108q0-46 38-46t38 46q0 34-18 48q-20 14-40 0q-18-14-18-48z" fill="url(#hSkin)"/>
+      <path d="M108 118q-8-68 46-66q46 0 40 66q-6-22-12-34q-20 14-58 10q-10 8-16 24z" fill="#3b2314"/>
+      <path d="M124 108q10-7 20-1M156 107q10-6 20 1" fill="none" stroke="#3b2314" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="134" cy="118" rx="6" ry="4.5" fill="#fff"/><ellipse cx="166" cy="118" rx="6" ry="4.5" fill="#fff"/><circle cx="135" cy="118" r="3.4" fill="#2a1a10"/><circle cx="165" cy="118" r="3.4" fill="#2a1a10"/><circle cx="136" cy="117" r="1" fill="#fff"/><circle cx="166" cy="117" r="1" fill="#fff"/>
+      <path d="M150 122l-4 15h8" fill="none" stroke="#a96d49" stroke-width="2"/><path d="M138 145q12 8 24 0" fill="none" stroke="#8a4a36" stroke-width="3" stroke-linecap="round"/>
+      ${HATS[pick.hat]}${TOOLS[pick.tool]}
+      <circle cx="232" cy="262" r="13" fill="url(#hSkin)"/>
+    </svg>`;
+  }
+  function paint(){
+    const svg = heroArt();
+    id("hero").innerHTML = svg;
+    const img = new Image(); // the same picture goes on the ID card
+    img.onload = () => { window.npcHero = img; id("who")?.dispatchEvent(new Event("input")); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    const k = b.dataset.k; pick[k] = (pick[k] + 1) % (k === "shirt" ? SHIRTS.length : 4); paint();
+    id("heroMsg").textContent = "Looking good. Your ID card is updated.";
+  });
+  id("heroSave").onclick = () => {
+    const img = window.npcHero; if (!img) return;
+    const big = document.createElement("canvas"); big.width = 800; big.height = 1000;
+    const b = big.getContext("2d"), bg = b.createRadialGradient(400, 420, 40, 400, 500, 700);
+    bg.addColorStop(0, "#35284a"); bg.addColorStop(1, "#0d0b11"); b.fillStyle = bg; b.fillRect(0, 0, 800, 1000);
+    b.strokeStyle = "#d8b672"; b.lineWidth = 8; b.strokeRect(24, 24, 752, 952); b.drawImage(img, 70, 70, 660, 880);
+    big.toBlob(async blob => {
+      const note = t => id("heroMsg").textContent = t;
+      try {
+        if (window.claude?.use) {
+          const d = await window.claude.use("downloads");
+          if (!d) return note("Downloading isn't available here. Take a screenshot instead.");
+          await d.save({ filename: "my-npc.png", data: blob });
+        } else {
+          const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "my-npc.png"; a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        }
+        cheer("Self-made NPC");
+      } catch { note("The character wasn't saved. Try again."); }
+    });
+  };
+  paint();
+})();
+</script>
+
+<style>
+.maker{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.maker h2{margin-bottom:16px}
+.maker label{display:block;color:var(--mute);margin-bottom:8px}
+.maker input{width:100%;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--ink);font:400 24px var(--disp);padding:8px 0}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1d1922,#0f0d12);border:1px solid var(--gold);border-radius:18px;padding:36px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:transform .25s ease-out;box-shadow:0 30px 60px #0009}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,30%) var(--y,0%),#fff3d626,transparent 55%);pointer-events:none}
+.card small{color:var(--mute);font-size:14px}
+.card strong{font:italic 400 clamp(30px,5vw,46px)/1.15 var(--disp);color:var(--gold);overflow-wrap:anywhere}
+.card footer{display:flex;justify-content:space-between;font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){.maker{grid-template-columns:1fr}.card{padding:26px}}
+</style>
+<section id="certificate"><div class="wrap maker">
+<div><h2>Get certified</h2><label for="who">Your name</label><input id="who" maxlength="22" placeholder="Type it here" autocomplete="off"></div>
+<div class="card" id="card">
+<small>Certificate of authenticity · <span class="mark">CERTIFIED NPCs</span></small>
+<div><small>This certifies that</small><br><strong id="name">Your Name</strong><br><small>is a fully verified non-player character.</small></div>
+<footer><span id="num">No. ----</span><span>Side quests: unlimited</span></footer>
+</div>
+</div></section>
+
+<style>
+.fun{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.fun .tile{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.fun h3{font-size:28px}
+.opts{display:grid;gap:10px;width:100%}
+.opts button{text-align:left;font:400 15px var(--body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:.3s}
+.opts button:hover,.opts button:focus-visible{border-color:var(--gold);background:#d8b6721f;transform:translateX(6px)}
+#idCanvas{width:100%;height:auto;border-radius:14px}
+.big{font:400 24px/1.4 var(--disp);color:var(--gold);min-height:68px}
+@media(max-width:760px){.fun{grid-template-columns:1fr}}
+</style>
+<section id="fun"><div class="wrap"><h2>Side quests</h2><div class="fun">
+<div class="tile"><h3>Which NPC are you?</h3><p id="qText" aria-live="polite"></p><div class="opts" id="qOpts"></div></div>
+<div class="tile"><h3>Your NPC ID card</h3><canvas id="idCanvas" width="1000" height="600" role="img" aria-label="Your NPC ID card"></canvas>
+<p class="note" id="idNote" role="status">Type your name under Get certified, then take the quiz for your class.</p>
+<button type="button" class="btn" id="idSave">Download card</button></div>
+<div class="tile"><h3>Today's quest</h3><p class="big" id="quest"></p><button type="button" class="btn" id="done">I did it</button></div>
+<div class="tile"><h3>NPC wisdom</h3><p class="big" id="quote" aria-live="polite">Press the button. I have things to say.</p><button type="button" class="btn" id="more">Speak, villager</button></div>
+</div></div></section>
+<script>
+(() => {
+  const id = x => document.getElementById(x);
+  const cheer = t => dispatchEvent(new CustomEvent("achieve", { detail: t }));
+  let role = "Unclassified";
+
+  const QUIZ = [
+    ["Someone new joins the server. You...", ["Say hi and offer a tour", "Watch quietly from the corner", "Ask them to join your game", "Ask where you are"]],
+    ["It is 2 a.m. You are...", ["Selling someone on your favourite game", "Still on guard in VC", "Starting one more match", "Unsure how you got here"]],
+    ["Your Minecraft job is...", ["Trading and storage", "Protecting the base", "Planning the adventure", "Falling into holes"]],
+  ];
+  const ROLES = ["Shopkeeper", "Town Guard", "Quest Giver", "Lost Villager"];
+  let q = 0, score = [0, 0, 0, 0];
+  function ask(){
+    const done = q === QUIZ.length;
+    if (done) { role = ROLES[score.indexOf(Math.max(...score))]; draw(); cheer("Class unlocked: " + role); }
+    id("qText").textContent = done ? "You are a " + role + ". Your ID card is updated." : QUIZ[q][0];
+    const list = done ? ["Take it again"] : QUIZ[q][1];
+    id("qOpts").replaceChildren(...list.map((text, i) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = text;
+      b.onclick = () => { if (done) { q = 0; score = [0, 0, 0, 0]; } else { score[i]++; q++; } ask(); };
+      return b;
+    }));
+  }
+
+  const cv = id("idCanvas"), g = cv.getContext("2d");
+  function draw(){
+    const name = id("who").value.trim() || "Your Name";
+    const no = window.cardNo ? "#" + String(window.cardNo).padStart(4, "0") : "#----";
+    const au = g.createLinearGradient(0, 0, 1000, 0); au.addColorStop(0, "#d3a44e"); au.addColorStop(.5, "#fff3c8"); au.addColorStop(1, "#d3a44e");
+    const bg = g.createLinearGradient(0, 0, 1000, 600); bg.addColorStop(0, "#2b2338"); bg.addColorStop(.55, "#16121d"); bg.addColorStop(1, "#0c0a10");
+    const rect = (x, y, w, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); };
+    const text = (t, x, y, font, color, max, align = "left") => { g.textAlign = align; g.font = font; g.fillStyle = color; g.fillText(t, x, y, max); };
+
+    g.fillStyle = bg; g.fillRect(0, 0, 1000, 600);
+    g.strokeStyle = au; g.lineWidth = 5; rect(22, 22, 956, 556, 18); g.stroke();
+    g.lineWidth = 1; rect(36, 36, 928, 528, 10); g.stroke();
+
+    text("CERTIFIED NPCs", 500, 112, "700 58px Cinzel, serif", au, 860, "center");
+    text("OFFICIAL NPC ID", 500, 150, "600 21px Manrope, sans-serif", "#e4ddcf", 500, "center");
+    const line = g.createLinearGradient(75, 0, 925, 0); line.addColorStop(0, "transparent"); line.addColorStop(.5, "#e9cc86"); line.addColorStop(1, "transparent");
+    g.fillStyle = line; g.fillRect(75, 176, 850, 2);
+
+    // Portrait frame
+    const glow = g.createRadialGradient(195, 340, 10, 195, 370, 210); glow.addColorStop(0, "#513b73"); glow.addColorStop(1, "#100d16");
+    g.fillStyle = glow; rect(75, 212, 240, 316, 16); g.fill(); g.strokeStyle = au; g.lineWidth = 2; g.stroke();
+    if (window.npcHero) g.drawImage(window.npcHero, 108, 254, 174, 232);
+
+    // Details
+    const label = (t, x, y, align) => text(t, x, y, "600 17px Manrope, sans-serif", "#c9a864", 300, align);
+    label("NAME", 368, 232); text(name, 368, 290, "italic 400 58px 'Bodoni Moda', serif", "#fffaf0", 555);
+    label("CLASS", 368, 342); text(role, 368, 383, "700 34px Cinzel, serif", "#f3efe6", 555);
+    label("TITLE", 368, 427); text(window.npcTitle || "Newcomer", 368, 468, "700 34px Cinzel, serif", au, 410);
+    label("CARD NO.", 925, 482, "right"); text(no, 925, 530, "700 46px Cinzel, serif", au, 220, "right");
+    text("discord.gg/npcs", 368, 526, "400 21px Manrope, sans-serif", "#cfc8bb", 300);
+  }
+  id("who").addEventListener("input", draw);
+  document.fonts?.ready.then(draw);
+  id("gate").addEventListener("click", () => setTimeout(draw, 300));
+
+// Card numbers count up: the first person gets 0001, the next 0002
+  async function claimNumber(){
+    let pid = "";
+    try { pid = localStorage.getItem("npcId") || ""; } catch {}
+    if (!pid) { pid = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); try { localStorage.setItem("npcId", pid); } catch {} }
+    const res = await fetch("/api/card", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pid }) });
+    return res.ok ? (await res.json()).n : null;
+  }
+  id("idSave").onclick = async () => {
+    id("idSave").disabled = true;
+    try { window.cardNo = window.cardNo || await claimNumber(); } catch {}
+    id("idSave").disabled = false;
+    if (window.cardNo) {
+      id("num").textContent = "No. " + String(window.cardNo).padStart(4, "0");
+      id("idNote").textContent = "Your card number is " + String(window.cardNo).padStart(4, "0") + ".";
+    } else id("idNote").textContent = "A card number couldn't be issued here, so the card shows dashes.";
+    draw();
+    cv.toBlob(async blob => {
+      const note = t => id("idNote").textContent = t;
+      try {
+        if (window.claude?.use) {
+          const d = await window.claude.use("downloads");
+          if (!d) return note("Downloading isn't available here. Take a screenshot of the card instead.");
+          await d.save({ filename: "npc-id-card.png", data: blob });
+        } else {
+          const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "npc-id-card.png"; a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        }
+        cheer("Card carrying NPC");
+      } catch { note("The card wasn't saved. Try again or take a screenshot."); }
+    });
+  };
+
+  const QUESTS = ["Say good morning to someone new in chat.", "Join a voice channel and greet everyone like a shopkeeper.", "Share your favourite meme of the week.",
+    "Invite a friend to a game.", "Compliment someone's Minecraft build.", "Reply to a message with only NPC dialogue.", "Ask someone how their day went."];
+  const day = Math.floor((Date.now() + 19800000) / 86400000); // changes at midnight India time
+  id("quest").textContent = QUESTS[day % QUESTS.length];
+  const finish = () => { id("done").textContent = "Quest complete"; id("done").disabled = true; };
+  try { if (localStorage.getItem("questDay") === String(day)) finish(); } catch {}
+  id("done").onclick = () => { finish(); try { localStorage.setItem("questDay", day); } catch {} cheer("Quest complete"); };
+
+  // Swap these for your server's own funniest lines
+  const QUOTES = ["Nice weather we're having.", "I used to be a main character. Then I joined voice chat.", "Have you tried turning the villager off and on?",
+    "My lag is a lifestyle.", "Press F to pay respects. I only know how to press W.", "I have no quests for you. Come back tomorrow."];
+  let n = 0;
+  id("more").onclick = () => { id("quote").textContent = QUOTES[n++ % QUOTES.length]; };
+
+  // Secret: tap the medallion five times without dragging it
+  let taps = 0, down;
+  id("stage").addEventListener("pointerdown", e => down = [e.clientX, e.clientY]);
+  id("stage").addEventListener("pointerup", e => {
+    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6 && ++taps === 5) cheer("Secret: you found the hidden NPC");
+  });
+  ask(); draw();
+})();
+</script>
+
+<style>
+#form{display:grid;gap:14px;max-width:620px;margin-bottom:36px}
+#form input,#form textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:400 16px var(--body);padding:14px 18px;resize:vertical}
+#form .btn{justify-self:start}
+#form .btn:disabled{opacity:.45;cursor:not-allowed}
+#status{color:var(--mute);font-size:14px;margin-bottom:20px}
+#list{list-style:none;display:grid;gap:14px}
+#list li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;overflow-wrap:anywhere;white-space:pre-wrap}
+#list b{font:400 20px var(--disp);color:var(--gold)}
+#list small{color:var(--mute);margin-left:12px}
+#list p{margin-top:4px}
+#list button{float:right;background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline}
+</style>
+<section id="wall"><div class="wrap"><h2>Comments</h2>
+<form id="form">
+<input id="cname" maxlength="30" placeholder="Your name" aria-label="Your name" required>
+<textarea id="ctext" maxlength="300" rows="3" placeholder="Write a comment" aria-label="Comment" required></textarea>
+<button class="btn" id="post" disabled>Post comment</button>
+</form>
+<p id="status" role="status">Loading comments…</p>
+<ul id="list"></ul>
+</div></section>
+
+<style>
+.rules{list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:flex;gap:28px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .35s}
+.rules li:hover{padding-left:12px}
+.rules li::before{content:counter(r,upper-roman);font-family:var(--disp);color:var(--gold);min-width:32px}
+</style>
+<section><div class="wrap"><h2>House rules</h2><ol class="rules">
+<li>Respect everyone, including the quiet ones.</li>
+<li>No spam. One repeated dialogue line per NPC.</li>
+<li>Keep it safe for everyone in the room.</li>
+<li>Listen to the mods. They have the quest markers.</li>
+</ol></div></section>
+
+<style>
+.join{text-align:center}
+.join p{color:var(--mute);margin:-18px auto 30px}
+#msg{min-height:28px;margin:18px 0 0;font-size:14px}
+.end{text-align:center;color:var(--mute);font-size:13px;padding:28px 28px 100px}
+</style>
+<section id="join" class="join"><div class="wrap"><h2>Your spawn point awaits</h2><p>Come in, pick a corner and start loitering.</p>
+<a class="btn" id="invite" href="#join">Join CERTIFIED NPCs</a><p id="msg" role="status"></p></div></section>
+<div class="end"><span class="mark">CERTIFIED NPCs</span></div>
+
+<style>
+/* Glossy glow on every button */
+.btn,.tabs button{position:relative;overflow:hidden;isolation:isolate}
+.btn::before,.tabs button::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#ffffffe6,transparent 45%),linear-gradient(120deg,#ffd36e,#ff6fb5,#9b7bff,#4fdcff)}
+.btn::after,.tabs button::after{content:"";position:absolute;left:0;right:0;top:0;height:48%;border-radius:99px;background:linear-gradient(#ffffff80,#ffffff14);opacity:0;transition:opacity .35s;pointer-events:none}
+.btn:hover,.btn:focus-visible,.tabs button:hover,.tabs button:focus-visible{color:#100a18;border-color:#fff;box-shadow:0 0 14px #fff9,0 0 36px #ff6fb5cc,0 0 70px #7b8cffaa}
+.btn:hover::before,.btn:hover::after,.btn:focus-visible::before,.tabs button:hover::before,.tabs button:hover::after,.tabs button:focus-visible::before{opacity:1}
+nav a:hover{text-shadow:0 0 12px #ffd36e,0 0 24px #ff6fb5}
+</style>
+<script>
+// Paste your invite link between the quotes, e.g. "https://discord.gg/yourcode"
+const INVITE = "https://discord.gg/npcs";
+const $ = id => document.getElementById(id);
+if (INVITE) { $("invite").href = INVITE; $("invite").target = "_blank"; $("invite").rel = "noopener"; }
+else $("invite").addEventListener("click", e => { e.preventDefault(); $("msg").textContent = "The invite link is coming soon."; });
+
+function certify(){
+  const n = $("who").value.trim();
+  $("name").textContent = n || "Your Name";
+  $("num").textContent = "No. " + (window.cardNo ? String(window.cardNo).padStart(4, "0") : "----");
+}
+$("who").addEventListener("input", certify);
+
+// Live member count from your bot
+async function load(){
+  try {
+    const m = await (await fetch("/api/stats")).json();
+    if (m.members != null) $("heroCount").textContent = m.members + " members, " + m.online + " online now.";
+  } catch {}
+}
+load();
+setInterval(load, 60000);
+
+// Glow follows the pointer inside each button
+document.querySelectorAll(".btn").forEach(b => b.addEventListener("pointermove", e => {
+  const r = b.getBoundingClientRect();
+  b.style.setProperty("--x", e.clientX - r.left + "px");
+  b.style.setProperty("--y", e.clientY - r.top + "px");
+}));
+
+// Comments, saved on your server. Open the site with #admin to delete them.
+const say = t => $("status").textContent = t;
+let key = "";
+if (location.hash === "#admin") key = prompt("Admin key") || "";
+async function comments(){
+  try {
+    const res = await fetch("/api/comments");
+    if (!res.ok) throw 0;
+    const all = await res.json();
+    if (!all.length) say("No comments yet.");
+    else if ($("status").textContent === "Loading comments…" || $("status").textContent === "No comments yet.") say("");
+    $("list").replaceChildren(...all.map(c => {
+      const li = document.createElement("li");
+      const add = (tag, text) => { const el = document.createElement(tag); el.textContent = text; li.append(el); return el; };
+      if (key) add("button", "Delete").onclick = async () => {
+        const r = await fetch("/api/comments/" + c.id, { method: "DELETE", headers: { "x-admin-key": key } });
+        if (!r.ok) say("Not deleted. Check your admin key."); else comments();
+      };
+      add("b", c.name); add("small", new Date(c.at).toLocaleDateString()); add("p", c.text);
+      return li;
+    }));
+  } catch { say("Comments can't be loaded right now."); }
+}
+$("post").disabled = false;
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("post").disabled = true;
+  try {
+    const res = await fetch("/api/comments", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: $("cname").value, text: $("ctext").value }) });
+    if (res.ok) { $("ctext").value = ""; say(""); await comments(); }
+    else say((await res.json()).error || "Your comment wasn't posted. Try again.");
+  } catch { say("Your comment wasn't posted. Try again."); }
+  $("post").disabled = false;
+});
+comments();
+
+// 3D medallion: drag in any direction, keeps drifting after release
+const coin = $("coin"), stage = $("stage");
+for (let z = -12; z <= 12; z++) { const d = document.createElement("i"); d.style.transform = `translateZ(${z}px)`; coin.prepend(d); }
+let m = new DOMMatrix().rotate(8, -24, 0), vx = 0, vy = 0, last = null;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function turn(dx, dy){
+  const a = Math.hypot(dx, dy);
+  if (!a) return;
+  m = new DOMMatrix().rotateAxisAngle(-dy / a, dx / a, 0, a * .6).multiply(m);
+  coin.style.transform = m.toString();
+}
+stage.addEventListener("pointerdown", e => { last = e; vx = vy = 0; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener("pointermove", e => { if (!last) return; vx = e.clientX - last.clientX; vy = e.clientY - last.clientY; turn(vx, vy); last = e; });
+["pointerup","pointercancel"].forEach(t => stage.addEventListener(t, () => last = null));
+stage.addEventListener("keydown", e => {
+  const k = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
+  if (k) { e.preventDefault(); turn(...k); }
+});
+turn(.001, 0);
+if (!still) (function drift(){
+  if (!last) { vx = vx * .96 + .5 * .04; vy *= .96; turn(vx, vy); }
+  requestAnimationFrame(drift);
+})();
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!calm) {
+  const g = $("glow"); let x = innerWidth * .7, y = 200, tx = x, ty = y;
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; });
+  (function move(){ x += (tx - x) * .07; y += (ty - y) * .07; g.style.left = x + "px"; g.style.top = y + "px"; requestAnimationFrame(move); })();
+
+  const card = $("card");
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    card.style.transform = `perspective(900px) rotateY(${(px - .5) * 10}deg) rotateX(${(.5 - py) * 10}deg)`;
+    card.style.setProperty("--x", px * 100 + "%"); card.style.setProperty("--y", py * 100 + "%");
+  });
+  card.addEventListener("pointerleave", () => card.style.transform = "");
+
+  // Sections glide in as they are reached
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("rise"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll("section .wrap").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) io.observe(el); });
+}
+</script>
+
+<style>
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:11;pointer-events:none;mix-blend-mode:screen}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:12;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#8f6a2b,#fff3c8,#d8b672)}
+h2{background:linear-gradient(110deg,#f3efe6 30%,#d8b672 70%,#fff6da);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cols div{position:relative;overflow:hidden;background:linear-gradient(160deg,#1b1722,#0e0c11);border:1px solid var(--line);border-top-color:var(--gold);border-radius:16px;padding:30px;transition:transform .2s ease-out,box-shadow .4s}
+.cols div::after,.board::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#fff0c433,#ff6fb51f 25%,#7b8cff14 45%,transparent 65%)}
+.board{position:relative;overflow:hidden}
+.cols div:hover,.board:hover{box-shadow:0 26px 60px #000b,0 0 34px #d8b67233}
+.cols div:hover::after,.board:hover::after{opacity:1}
+</style>
+<canvas id="dust" aria-hidden="true"></canvas><div id="progress"></div>
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelector(".marquee div").innerHTML = "<span>SIDE CHARACTERS</span><span>MAIN ENERGY</span><span>CERTIFIED NPCs</span>".repeat(4);
+
+  // The NPC talks
+  const lines = ["Welcome, traveller.", "I have said this line 400 times. Stay anyway.", "Here the side characters become the main characters.",
+    "Random talks, games, memes and late nights await.", "Your quest: press Join. The reward is friends."];
+  const out = document.getElementById("line"); let i = 0, t;
+  function speak(){
+    clearInterval(t);
+    if (still) return void (out.textContent = lines[i]);
+    let n = 0; t = setInterval(() => { out.textContent = lines[i].slice(0, ++n); if (n >= lines[i].length) clearInterval(t); }, 28);
+  }
+  document.getElementById("talk").onclick = () => { i = (i + 1) % lines.length; speak(); };
+
+  addEventListener("scroll", () => {
+    document.getElementById("progress").style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  }, { passive: true });
+
+  if (still) return;
+  document.querySelectorAll(".cols div, .board").forEach(c => {
+    c.addEventListener("pointermove", e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--x", x * 100 + "%"); c.style.setProperty("--y", y * 100 + "%");
+      c.style.transform = `perspective(800px) rotateX(${(.5 - y) * 9}deg) rotateY(${(x - .5) * 9}deg)`;
+    });
+    c.addEventListener("pointerleave", () => c.style.transform = "");
+  });
+
+  // Gold dust, with sparks that trail the pointer
+  const cv = document.getElementById("dust"), g = cv.getContext("2d");
+  const size = () => { cv.width = innerWidth; cv.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const dust = Array.from({ length: Math.min(90, innerWidth / 12) }, () => ({ x: rnd(0, innerWidth), y: rnd(0, innerHeight), r: rnd(.5, 2.2), v: rnd(.12, .55), p: rnd(0, 7) }));
+  let sparks = [];
+  addEventListener("pointermove", e => {
+    sparks.push({ x: e.clientX, y: e.clientY, vx: rnd(-.8, .8), vy: rnd(-.2, 1.4), life: 1 });
+    if (sparks.length > 60) sparks.shift();
+  });
+  (function frame(now = 0){
+    g.clearRect(0, 0, cv.width, cv.height);
+    for (const d of dust) {
+      d.y -= d.v; if (d.y < -5) { d.y = cv.height + 5; d.x = rnd(0, cv.width); }
+      g.fillStyle = `rgba(240,208,137,${.25 + .35 * Math.abs(Math.sin(now / 900 + d.p))})`;
+      g.beginPath(); g.arc(d.x + Math.sin(now / 2000 + d.p) * 14, d.y, d.r, 0, 7); g.fill();
+    }
+    for (const s of sparks) {
+      s.x += s.vx; s.y += s.vy; s.life -= .025;
+      if (s.life > 0) { g.fillStyle = `rgba(255,236,180,${s.life})`; g.beginPath(); g.arc(s.x, s.y, 2.4 * s.life, 0, 7); g.fill(); }
+    }
+    sparks = sparks.filter(s => s.life > 0);
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+
+<style>
+#aurora{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#flash{position:fixed;inset:0;z-index:13;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff6da,#d8b67288 30%,transparent 70%)}
+#flash.go{animation:flash 1.2s ease-out}
+@keyframes flash{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:scale(2.4)}}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:1px solid #f3dc9f;border-radius:50%;z-index:14;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s}
+#ring.on{width:58px;height:58px;margin:-29px;background:#d8b6721f}
+#toast{position:fixed;left:50%;bottom:22px;z-index:12;translate:-50% 180%;visibility:hidden;width:max-content;max-width:calc(100% - 32px);display:flex;gap:14px;align-items:center;background:linear-gradient(140deg,#241d2e,#100e15);border:1px solid var(--gold);border-radius:99px;padding:10px 24px 10px 12px;box-shadow:0 18px 50px #000c,0 0 30px #d8b67244;transition:translate .7s cubic-bezier(.16,1,.3,1),visibility .7s;pointer-events:none}
+#toast.show{translate:-50% 0;visibility:visible}
+#toast i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff3c8,#c99a45);color:#161008}
+#toast small{display:block;font:700 11px Cinzel,serif;letter-spacing:.1em;color:var(--gold)}
+#mute{position:fixed;right:16px;bottom:16px;z-index:9;font:400 12px var(--body);color:var(--mute);background:#141218cc;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer}
+.btn{translate:var(--mx,0) var(--my,0)}
+#list li,.nums div{backdrop-filter:blur(8px)}
+.nums div{transition:transform .4s,text-shadow .4s}
+.nums div:hover{transform:translateY(-6px);text-shadow:0 0 18px #d8b672}
+</style>
+<canvas id="aurora" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+<div id="toast" role="status"><i>★</i><div><small>Achievement unlocked</small><span id="toastText"></span></div></div>
+<button type="button" id="mute" aria-pressed="false">Sound on</button>
+<script>
+(() => {
+  const id = x => document.getElementById(x);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Soft synth chimes
+  let ac, muted = false;
+  function chime(notes, gap = .09){
+    if (muted) return;
+    try {
+      ac = ac || new AudioContext(); ac.resume();
+      notes.forEach((f, i) => {
+        const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + i * gap;
+        o.frequency.value = f; v.gain.setValueAtTime(.0001, t);
+        v.gain.exponentialRampToValueAtTime(.07, t + .03); v.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+        o.connect(v).connect(ac.destination); o.start(t); o.stop(t + 1.2);
+      });
+    } catch {}
+  }
+  id("mute").onclick = e => { muted = !muted; e.target.textContent = muted ? "Sound off" : "Sound on"; e.target.setAttribute("aria-pressed", muted); };
+
+  // Achievements
+  const got = new Set(); const queue = []; let busy = false;
+  function unlock(text){ if (got.has(text)) return; got.add(text); queue.push(text); next(); }
+  function next(){
+    if (busy || !queue.length) return; busy = true;
+    id("toastText").textContent = queue.shift(); id("toast").classList.add("show"); chime([880, 1318], .12);
+    setTimeout(() => { id("toast").classList.remove("show"); setTimeout(() => { busy = false; next(); }, 700); }, 2600);
+  }
+  id("gate").addEventListener("click", () => {
+    chime([261.6, 392, 523.3, 659.3, 784], .1);
+    if (!still) id("flash").classList.add("go");
+    setTimeout(() => unlock("Entered the village"), 1400);
+  });
+  const watch = (sel, text) => {
+    const el = document.querySelector(sel);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { unlock(text); o.disconnect(); } }, { threshold: .3 }).observe(el);
+  };
+  watch("#gaming", "Gamer spotted"); watch("#join", "Reached the spawn point");
+  id("who").addEventListener("change", () => { if (id("who").value.trim()) unlock("Officially a certified NPC"); });
+  id("talk").addEventListener("click", () => chime([520 + Math.random() * 200], 0));
+
+  addEventListener("achieve", e => unlock(e.detail));
+
+  if (still) return;
+
+  // Cursor ring and magnetic buttons (mouse only)
+  if (matchMedia("(pointer: fine)").matches) {
+    const ring = id("ring"); let x = 0, y = 0, tx = 0, ty = 0;
+    addEventListener("pointermove", e => {
+      tx = e.clientX; ty = e.clientY; ring.style.opacity = 1;
+      ring.classList.toggle("on", !!e.target.closest("a,button,input,textarea,#stage"));
+    });
+    (function follow(){ x += (tx - x) * .2; y += (ty - y) * .2; ring.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(follow); })();
+    document.querySelectorAll(".btn").forEach(b => {
+      b.addEventListener("pointermove", e => {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty("--mx", (e.clientX - r.left - r.width / 2) * .12 + "px");
+        b.style.setProperty("--my", (e.clientY - r.top - r.height / 2) * .2 + "px");
+      });
+      b.addEventListener("pointerleave", () => { b.style.removeProperty("--mx"); b.style.removeProperty("--my"); });
+    });
+  }
+
+  // Liquid gold and violet silk behind the whole page
+  const cv = id("aurora"), gl = cv.getContext("webgl");
+  if (!gl) return;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;uniform vec2 r,m;uniform float t,s;
+    void main(){
+      vec2 uv=(gl_FragCoord.xy*2.-r)/min(r.x,r.y);
+      uv+=(m-.5)*.25; uv.y+=s*.6;
+      for(float i=1.;i<5.;i++){ uv.x+=.55/i*sin(i*1.7*uv.y+t*.22); uv.y+=.45/i*cos(i*1.4*uv.x+t*.18); }
+      float a=pow(.5+.5*sin(uv.x*1.6+uv.y),5.), b=pow(.5+.5*cos(uv.y*1.3-uv.x),6.);
+      vec3 c=vec3(.043,.039,.051)+a*vec3(.19,.14,.055)+b*vec3(.085,.04,.15);
+      gl_FragColor=vec4(c,1.);
+    }`));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const u = n => gl.getUniformLocation(pr, n), ur = u("r"), um = u("m"), ut = u("t"), us = u("s");
+  let mx = .5, my = .5;
+  addEventListener("pointermove", e => { mx = e.clientX / innerWidth; my = 1 - e.clientY / innerHeight; });
+  const size = () => { cv.width = innerWidth / 2; cv.height = innerHeight / 2; gl.viewport(0, 0, cv.width, cv.height); };
+  size(); addEventListener("resize", size);
+  let sx = .5, sy = .5;
+  (function draw(now = 0){
+    sx += (mx - sx) * .03; sy += (my - sy) * .03;
+    gl.uniform2f(ur, cv.width, cv.height); gl.uniform2f(um, sx, sy); gl.uniform1f(ut, now / 1000); gl.uniform1f(us, scrollY / innerHeight);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); requestAnimationFrame(draw);
+  })();
+})();
+</script>
+<style>
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#orb{position:absolute;right:7%;top:11%;width:70px;height:70px;border-radius:50%}
+#houses{position:absolute;left:0;bottom:0;width:100%;height:90px}
+#pet{position:fixed;left:0;bottom:6px;z-index:8;width:40px;border:0;background:none;cursor:pointer}
+#pet svg{display:block;width:100%}
+#pet.walk svg{animation:step .35s steps(2) infinite}
+@keyframes step{50%{transform:translateY(-4px)}}
+#say{position:absolute;bottom:100%;left:0;width:max-content;max-width:180px;background:#f3efe6;color:#161008;font:600 12px/1.4 var(--body);padding:7px 11px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+#say.on{opacity:1}
+#say.flip{left:auto;right:0}
+#music{position:fixed;right:110px;bottom:16px;z-index:9;font:400 12px var(--body);color:var(--mute);background:#141218cc;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer}
+#music[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+</style>
+<div id="sky" aria-hidden="true"><div id="orb"></div><svg id="houses" viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice"><path fill="#07060999" d="M0 90V66l22-18 22 18v8h24V52h8V38h10v14h8v24h30V60l26-20 26 20v18h40V56h12V44h16v12h12v22h34V62l20-16 20 16v14h42V58l24-18 24 18v32z"/></svg></div>
+<button type="button" id="music" aria-pressed="false">Play music</button>
+<button type="button" id="pet" aria-label="Talk to your pet villager"><span id="say"></span></button>
+<script>
+(() => {
+  const id = x => document.getElementById(x);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Sky follows India time
+  const hour = ((Date.now() + 19800000) / 3600000) % 24;
+  const phase = hour >= 5 && hour < 8 ? "dawn" : hour >= 8 && hour < 17 ? "day" : hour >= 17 && hour < 19 ? "dusk" : "night";
+  const LOOK = { dawn: ["#ff9a7a2e", "#ffd9a0"], day: ["#6fb7ff24", "#ffe9a3"], dusk: ["#ff6f5a2e", "#ffae6b"], night: ["#1b2a6b30", "#e8ecff"] };
+  const [tint, orb] = LOOK[phase];
+  let stars = "";
+  if (phase === "night") for (let i = 0; i < 45; i++) stars += `radial-gradient(1.5px 1.5px at ${Math.random() * 100}% ${Math.random() * 60}%,#fff9,transparent),`;
+  id("sky").style.background = stars + `linear-gradient(180deg,${tint},transparent 65%)`;
+  Object.assign(id("orb").style, { background: orb, boxShadow: `0 0 50px ${orb}88`, opacity: .55 });
+
+  // Pet villager walks along the bottom toward your pointer
+  id("pet").insertAdjacentHTML("beforeend", `<svg viewBox="0 0 8 10" shape-rendering="crispEdges"><path fill="#d9a679" d="M2 1h4v4H2z"/><path fill="#161008" d="M3 2h1v1H3zM5 2h1v1H5z"/><path fill="#b07a55" d="M4 3h1v2H4z"/><path fill="#2f9e68" d="M1 5h6v3H1z"/><path fill="#d8b672" d="M1 6h6v1H1z"/><path fill="#4b4453" d="M2 8h1v2H2zM5 8h1v2H5z"/></svg>`);
+  const PET = ["Hrmm.", "Got any emeralds?", "Nice village you have.", "I saw that dragon first.", "Are we there yet?", "Hi, main character."];
+  let x = 14, tx = 14, hide;
+  const talk = () => {
+    id("say").textContent = PET[Math.random() * PET.length | 0];
+    id("say").classList.toggle("flip", x > innerWidth / 2); id("say").classList.add("on");
+    clearTimeout(hide); hide = setTimeout(() => id("say").classList.remove("on"), 2500);
+  };
+  id("pet").onclick = talk;
+  setInterval(() => { if (!document.hidden && !document.body.classList.contains("locked")) talk(); }, 18000);
+  addEventListener("pointermove", e => { if (e.target.closest?.("#pet")) return; tx = Math.max(8, Math.min(innerWidth - 260, e.clientX - 70)); });
+  (function walk(){
+    const gap = tx - x;
+    if (!still && Math.abs(gap) > 2) { x += Math.sign(gap) * Math.min(3, Math.abs(gap)); id("pet").classList.add("walk"); } else id("pet").classList.remove("walk");
+    id("pet").style.transform = `translateX(${x}px)`;
+    requestAnimationFrame(walk);
+  })();
+
+  // Original chiptune, only plays when asked
+  const TUNE = [392, 0, 494, 587, 0, 494, 440, 0, 330, 392, 0, 440, 494, 440, 392, 0, 349, 0, 440, 523, 0, 440, 392, 0, 294, 349, 0, 392, 440, 392, 330, 0];
+  let ac, timer, step = 0;
+  function note(f, type, vol, len){
+    const o = ac.createOscillator(), v = ac.createGain();
+    o.type = type; o.frequency.value = f; v.gain.setValueAtTime(vol, ac.currentTime); v.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + len);
+    o.connect(v).connect(ac.destination); o.start(); o.stop(ac.currentTime + len);
+  }
+  function stop(){ clearInterval(timer); timer = null; id("music").textContent = "Play music"; id("music").setAttribute("aria-pressed", "false"); }
+  id("music").onclick = () => {
+    if (timer) return stop();
+    try { ac = ac || new AudioContext(); ac.resume(); } catch { return; }
+    id("music").textContent = "Stop music"; id("music").setAttribute("aria-pressed", "true");
+    timer = setInterval(() => {
+      if (TUNE[step % TUNE.length]) note(TUNE[step % TUNE.length], "square", .025, .2);
+      if (step % 8 === 0) note([98, 98, 87, 73][(step / 8) % 4], "triangle", .07, .7);
+      step++;
+    }, 200);
+  };
+  id("mute").addEventListener("click", () => { if (id("mute").getAttribute("aria-pressed") === "true") stop(); });
+})();
+</script>
+</body>
+</html>
